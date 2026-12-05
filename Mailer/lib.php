@@ -668,7 +668,7 @@ function ml_purge_orphans() {
 // ---------- admin page ----------
 
 function ml_channel() {
-	return ml_param_get(0, 'channel', 'stable') === 'nightly' ? 'nightly' : 'stable';
+	return ml_param_get(0, 'channel', 'stable') === 'stable' ? 'stable' : 'latest'; // former 'nightly' channel = latest
 }
 
 function ml_template_list($TourId) {
@@ -765,7 +765,7 @@ function ml_http($url, $accept = '*/*') {
 
 function ml_is_update($channel, $latest, $current) {
 	if ($latest === '' or $latest === $current) return false;
-	if ($channel === 'nightly') return strpos($current, '-nightly') !== false or version_compare($latest, $current, '>');
+	if ($channel === 'latest') return preg_match('/-(latest|nightly)/', $current) === 1 or version_compare($latest, $current, '>');
 	return version_compare($latest, $current, '>');
 }
 
@@ -782,7 +782,7 @@ function ml_update_check($force = false) {
 		$res['error'] = ml_t('repoMissing');
 	} else {
 		$api = rtrim($info['api'] ?? 'https://api.github.com', '/');
-		$path = $channel === 'nightly' ? '/releases/tags/nightly' : '/releases/latest';
+		$path = $channel === 'latest' ? '/releases/tags/latest' : '/releases/latest';
 		list($code, $body, $err) = ml_http($api . '/repos/' . $info['repo'] . $path, 'application/vnd.github+json');
 		$j = $err ? null : json_decode($body, true);
 		if ($code == 404) {
@@ -795,7 +795,7 @@ function ml_update_check($force = false) {
 			foreach ((array)($j['assets'] ?? array()) as $a) {
 				if (($a['name'] ?? '') === $info['asset']) $res['asset'] = $a['browser_download_url'];
 			}
-			$res['latest'] = $channel === 'nightly' ? trim((string)($j['name'] ?? '')) : ltrim($j['tag_name'], 'vV');
+			$res['latest'] = $channel === 'latest' ? trim((string)($j['name'] ?? '')) : ltrim($j['tag_name'], 'vV');
 		}
 	}
 	$res['available'] = ($res['asset'] !== '' and ml_is_update($channel, $res['latest'], $info['version']));

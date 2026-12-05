@@ -143,7 +143,7 @@ try {
 
 		case 'update-channel':
 			ml_require_root();
-			if (!in_array($in['channel'] ?? '', array('stable', 'nightly'), true)) JsonOut(array('error' => ml_t('channelInvalid')));
+			if (!in_array($in['channel'] ?? '', array('stable', 'latest'), true)) JsonOut(array('error' => ml_t('channelInvalid')));
 			ml_param_set(0, 'channel', $in['channel']);
 			JsonOut(array('ok' => true, 'channel' => $in['channel']));
 

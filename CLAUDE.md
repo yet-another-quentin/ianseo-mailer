@@ -9,7 +9,7 @@ IANSEO module (archery competition management software) that sends emails for **
 ```sh
 php tests/core.test.php                       # rendering, escaping, dates (pure logic of core.php)
 php tests/templates.test.php [file]           # checks a mailer-templates.php (Mailer's own by default)
-node --test tests/*.test.js                   # translations, nightly versioning
+node --test tests/*.test.js                   # translations, latest versioning
 for f in Mailer/*.php; do php -l "$f"; done
 ```
 
@@ -92,7 +92,7 @@ cd dev && IANSEO_DIR=/path/to/copy docker compose up -d --build && IANSEO_DIR=/p
 ## Releases and self-update
 
 Same as the sister modules:
-- a `vX.Y.Z` tag runs `release.yml`; `nightly.yml` publishes the `nightly` pre-release;
+- a `vX.Y.Z` tag runs `release.yml`; `latest.yml` publishes the `latest` pre-release on every push to `main`;
 - `version.json` stays `0.0.0-dev` in the repo;
 - the archive contains only `Mailer/…` with `Mailer/version.json`;
 - the GitHub repo `yet-another-quentin/ianseo-mailer` must be public.
